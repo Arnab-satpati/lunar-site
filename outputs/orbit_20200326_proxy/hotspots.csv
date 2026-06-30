@@ -1,0 +1,2 @@
+site_id,ice_pixels,bbox_area_km2,density_per_km2,mean_cpr,mean_dop,max_cpr,min_dop,mean_slope,pixel_row_min,pixel_row_max,pixel_col_min,pixel_col_max,center_row,center_col,center_latitude,center_longitude
+1,19006,1624.0,11.7,1.0872,0.011,2.7812,0.0,,240,1360,3920,6240,776.84,5127.71,-84.587542,34.406204

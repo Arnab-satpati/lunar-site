@@ -1,0 +1,23 @@
+# Dependencies
+node_modules/
+.next/
+
+# Python cache
+__pycache__/
+*.pyc
+
+# Large data files
+data/
+*.JP2
+*.TIF
+
+# Output .npy and .tif (too large for git)
+outputs/**/*.npy
+outputs/**/*.tif
+
+# IDE
+.vscode/
+
+# OS
+Thumbs.db
+.DS_Store

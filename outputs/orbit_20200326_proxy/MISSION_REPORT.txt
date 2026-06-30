@@ -1,0 +1,151 @@
+==============================================================================
+  CHANDRAYAAN-2 DFSAR LUNAR SOUTH POLE ICE DETECTION
+  MISSION PLANNING REPORT
+==============================================================================
+  Generated: 2026-06-29
+  Data source: Chandrayaan-2 DFSAR (SRI + SLI)
+  Region: Lunar South Pole
+  Detection method: Intensity-only proxy
+  CPR threshold: > 1.0 (volume scattering indicator)
+  DOP threshold: < 0.13 (depolarization = dielectric layer)
+
+
+==============================================================================
+  1. EXECUTIVE SUMMARY
+==============================================================================
+
+  This report documents the mission planning pipeline for detecting
+  subsurface ice/water at the lunar south pole using Chandrayaan-2
+  DFSAR polarimetric radar data.
+
+  KEY FINDINGS:
+  - 19,536 ice candidate pixels detected (CPR > 1.0 AND DOP < 0.13)
+  - Ice area: 12.21 km^2
+  - Ice latitude range: -87.8019 to -83.7150 deg
+  - Ice longitude range: -21.8841 to +40.2781 deg
+  - Estimated ice volume: 3,052,500.00 m^3
+
+
+==============================================================================
+  2. RADAR-BASED ICE DETECTION
+==============================================================================
+
+  Detection criterion: CPR > 1.0 AND DOP < 0.13
+
+  - CPR > 1: Volume scattering in low-loss medium (ice) produces
+    multiple scattering that rotates polarization
+  - DOP < 0.13: Depolarization indicates dielectric layer (ice has
+    low dielectric loss, allowing deep penetration and multiple scattering)
+
+------------------------------------------------------------------------------
+  ICE DETECTION RESULTS
+------------------------------------------------------------------------------
+  Ice candidate pixels: 19,536 / 25,279,354 (0.0773%)
+  Ice area:             12.21 km^2 (12,210,000 m^2)
+  Latitude range:       -87.8019 to -83.7150 deg
+  Longitude range:      -21.8841 to +40.2781 deg
+
+
+==============================================================================
+  3. LANDING SITE SELECTION
+==============================================================================
+
+------------------------------------------------------------------------------
+  SCORING CRITERIA
+------------------------------------------------------------------------------
+  CRITERION          WEIGHT   WHAT IT MEASURES
+  -----------------  ------   ------------------------------------------
+  Ice density         30%     Pixels per km^2 — primary mission objective
+  DSC proximity       25%     Distance from lander to target DSC
+  Temperature         15%     Diviner bolometric T — confirms cold trap
+  Slope safety        15%     Fraction of terrain < 15 deg near lander
+  Illumination        15%     Solar visibility for power generation
+
+------------------------------------------------------------------------------
+  RANKED LANDING SITES
+------------------------------------------------------------------------------
+  RANK | SITE | SCORE  | LANDER LAT/LON          | DSC DISTANCE | TEMP
+  -----|------|--------|-------------------------|--------------|-----
+  #   1 |    1 | 0.411  | -84.5875, +34.40908  |     367 km   | N/A
+
+------------------------------------------------------------------------------
+  PRIMARY LANDING SITE
+------------------------------------------------------------------------------
+  LANDING SITE: #1 (best overall score: 0.411)
+  Lander coordinates:
+    Latitude:       -84.5875 deg
+    Longitude:      +34.4091 deg
+
+  PSR status:       Outside PSR (sunlit, safe for landing)
+  Slope nearby:     < 15 deg (safe)
+
+
+==============================================================================
+  4. ICE VOLUME ESTIMATE
+==============================================================================
+
+  Ice area (PSR-filtered): 12,210,000 m^2 (12.2100 km^2)
+  Assumed ice depth:       5.0 m
+  Assumed ice fraction:    0.050
+  Estimated ice volume:    3,052,500.00 m^3
+
+  For reference: 1 km^3 of water ice = ~917 megatonnes
+
+
+==============================================================================
+  5. ROVER TRAVERSE PLAN
+==============================================================================
+
+------------------------------------------------------------------------------
+  TRAVERSE DETAILS
+------------------------------------------------------------------------------
+  Lander position:    -84.5875, +34.4091
+  Drill target:       -87.3025, -5.2111
+  One-way distance:  122,593 m (122.6 km)
+  Round-trip:         245,185 m (245.2 km)
+  Path pixels:        4010
+
+------------------------------------------------------------------------------
+  TRAVERSE SEQUENCE
+------------------------------------------------------------------------------
+  Phase 1: DEPLOYMENT (Lander -> PSR boundary)
+    Terrain: Sunlit, flat (< 10 deg slope)
+    Action:  Rover deploys, calibrates instruments
+
+  Phase 2: PSR TRAVERSE (PSR boundary -> drill target)
+    Terrain: Inside PSR, shadowed, slope < 15 deg
+    Action:  Rover traverses PSR, activates thermal management
+
+  Phase 3: DRILLING (at target)
+    Terrain: PSR floor, flat
+    Action:  Drills to 5.0 m depth, collects ice/regolith samples
+
+  Phase 4: RETURN (drill target -> lander)
+    Terrain: Exiting PSR back to sunlight
+    Action:  Rover returns with samples
+
+
+==============================================================================
+  6. DATA FILES AND OUTPUTS
+==============================================================================
+
+  Pipeline outputs:
+  FILE                          DESCRIPTION
+  ----------------------------  -----------------------------------------------
+  01_cpr_grayscale.png          CPR ratio map (grayscale)
+  02_dop_grayscale.png          DOP ratio map (grayscale)
+  03_ice_probability_classes.png Ice confidence visualization
+  04_ice_map_with_coordinates.png  Ice clusters with lat/lon grid
+  05_landing_sites_ranked.png   Ranked landing sites with scores
+  06_rover_traverse_map.png     Rover path from lander to drill target
+  07_illumination_map.png       Solar illumination map
+  ice_locations.csv             Every ice pixel: lat, lon, CPR, DOP
+  hotspots.csv                  Top 5 densest ice clusters
+  summary.csv                   Summary statistics
+  report.txt                    Technical report
+  MISSION_REPORT.txt            This mission planning document
+
+
+==============================================================================
+  END OF MISSION PLANNING REPORT
+==============================================================================

@@ -1,0 +1,2 @@
+ice_pixels,total_pixels,ice_fraction_pct,ice_area_m2,ice_area_km2,pixel_size_m,cpr_threshold,dop_threshold,mode,estimated_volume_m3,depth_m,ice_fraction_assumed,best_site_id,best_site_score,lander_lat,lander_lon,drill_lat,drill_lon,traverse_distance_m
+19536,25279354,0.0773,12210000.0,12.21,25.0,1.0,0.13,full_pol_intensity_proxy,3052500.0,5.0,0.05,1,0.41077920474945273,-84.58751747727032,34.40907828771349,-84.587542,34.406204,8.280247580838417
