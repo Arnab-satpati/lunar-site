@@ -7,11 +7,13 @@ import os
 import csv
 import json
 import re
+import urllib.request
+import urllib.parse
 from pathlib import Path
 from typing import Optional
-from fastapi import FastAPI, HTTPException
+from fastapi import FastAPI, HTTPException, Request
 from fastapi.middleware.cors import CORSMiddleware
-from fastapi.responses import FileResponse, JSONResponse
+from fastapi.responses import FileResponse, JSONResponse, HTMLResponse
 import numpy as np
 
 app = FastAPI(title="Lunar Ice Detection API", version="2.0.0")
@@ -936,6 +938,82 @@ def get_dem_pixel_value(x: float, y: float):
             return {"elevation_m": None, "error": "Coordinates out of DEM bounds"}
     except Exception as e:
         raise HTTPException(500, f"Error reading DEM: {str(e)}")
+
+
+# ─────────────────────────────────────────────────────────────────────
+#  NASA MOON TREK PROXY
+# ─────────────────────────────────────────────────────────────────────
+
+NASA_BASE = "https://trek.nasa.gov/moon/trekarcgis/rest/services/LRO_WAC_Mosaic_SPole60_100m_v02/ImageServer/exportImage"
+NASA_SPS_WKT = (
+    'PROJCS["PolarStereographic_Moon",'
+    'GEOGCS["GCS_Moon",'
+    'DATUM["D_Moon",SPHEROID["Moon",1737400.0,0.0]],'
+    'PRIMEM["Reference_Meridian",0.0],'
+    'UNIT["Degree",0.0174532925199433]],'
+    'PROJECTION["Stereographic_South_Pole"],'
+    'PARAMETER["false_easting",0.0],'
+    'PARAMETER["false_northing",0.0],'
+    'PARAMETER["central_meridian",0.0],'
+    'PARAMETER["standard_parallel_1",-90.0],'
+    'UNIT["Meter",1.0]]'
+)
+
+
+@app.get("/api/nasa-trek")
+async def proxy_nasa_trek(request: Request):
+    """Proxy NASA Moon Trek requests, replacing SR codes with WKT."""
+    qs = dict(request.query_params)
+    bbox = qs.get("BBOX") or qs.get("bbox")
+    if not bbox:
+        raise HTTPException(400, "BBOX parameter required")
+
+    params = {
+        "BBOX": bbox,
+        "BBOXSR": NASA_SPS_WKT,
+        "IMAGESR": NASA_SPS_WKT,
+        "SIZE": qs.get("SIZE") or qs.get("size") or "1024,1024",
+        "FORMAT": qs.get("FORMAT") or qs.get("format") or "png",
+        "F": "image",
+        "TRANSPARENT": qs.get("TRANSPARENT") or qs.get("transparent") or "false",
+        "DPI": qs.get("DPI") or qs.get("dpi") or "90",
+    }
+
+    url = f"{NASA_BASE}?{urllib.parse.urlencode(params)}"
+    try:
+        req = urllib.request.Request(url, headers={"User-Agent": "ISRO-Hackathon/1.0"})
+        with urllib.request.urlopen(req, timeout=30) as resp:
+            data = resp.read()
+            ct = resp.headers.get("Content-Type", "image/png")
+            return FileResponse(
+                __import__("io").BytesIO(data),
+                media_type=ct,
+                headers={"Cache-Control": "public, max-age=86400"},
+            )
+    except Exception as e:
+        raise HTTPException(502, f"NASA proxy error: {str(e)}")
+
+
+# ─────────────────────────────────────────────────────────────────────
+#  STATIC FILE SERVING (production: serve built Next.js frontend)
+# ─────────────────────────────────────────────────────────────────────
+
+FRONTEND_OUT = Path(__file__).resolve().parent / "frontend" / "out"
+
+
+@app.get("/{full_path:path}")
+async def serve_spa(full_path: str):
+    """Serve the Next.js static export for all non-API routes."""
+    if full_path.startswith("api/"):
+        raise HTTPException(404, "API route not found")
+    if FRONTEND_OUT.exists():
+        file_path = FRONTEND_OUT / full_path
+        if file_path.is_file():
+            return FileResponse(file_path)
+        index = FRONTEND_OUT / "index.html"
+        if index.is_file():
+            return FileResponse(index)
+    raise HTTPException(404, "Not found")
 
 
 if __name__ == "__main__":

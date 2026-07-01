@@ -21,3 +21,9 @@ outputs/**/*.tif
 # OS
 Thumbs.db
 .DS_Store
+
+# Build output tiles (unused, wrong projection)
+web/frontend/out/lunar/tiles/
+web/frontend/out/_next/
+web/frontend/.next/
+web/frontend/node_modules/

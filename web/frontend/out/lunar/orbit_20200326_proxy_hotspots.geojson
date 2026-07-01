@@ -1,0 +1,1 @@
+{"type": "FeatureCollection", "features": [{"type": "Feature", "geometry": {"type": "Point", "coordinates": [34.406204, -84.587542]}, "properties": {"site_id": 1, "ice_pixels": 19006, "density": 11.7, "mean_cpr": 1.0872, "mean_dop": 0.011}}]}
